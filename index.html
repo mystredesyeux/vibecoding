@@ -141,7 +141,18 @@ li::marker{font-size:1em}
 @media(max-width:760px){#snow svg{mask-size:2px 2px}#snow svg:nth-child(-n+4){mask-size:3px 3px}#fall b:nth-child(n+22){display:none}}
 @media(prefers-reduced-motion:reduce){#fall{display:none}}
 .intro{z-index:1}
-#fall{margin:0;padding:0;border:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none}#fall::backdrop{background:transparent;pointer-events:none}</style>
+#fall{margin:0;padding:0;border:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none}#fall::backdrop{background:transparent;pointer-events:none}aside .arrow{font:inherit;color:inherit}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ aside .arrow{display:none}
+ dialog nav button{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;border-radius:0}
+ dialog nav button:focus{outline:none;box-shadow:none}
+ dialog nav button:focus-visible{text-decoration:underline;text-underline-offset:4px}
+ dialog .grid{gap:0}
+ aside p{margin:.4em 0 .32em;min-height:0}
+ aside+aside{border-top:1px solid #33211f38;margin-top:19px;padding-top:23px}
+ aside .pill{padding:2px 0 4px}
+}
+</style>
 <div id="fall" aria-hidden="true"></div><main><div id="snow" aria-hidden="true"></div><h1 aria-label="Helen Uvarova"></h1>
 <div class="intro">Финальный просмотр<br>по вайбкодингу<br><a href="#ai">Как я работала с ИИ</a></div>
 <figure><button class="point" data-open aria-label="Открыть проекты">проекты<svg aria-hidden="true" viewBox="0 0 128 65" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M115 4C119 42 86 53 9 55M31 40Q19 50 7 55L32 63"/></svg></button><button id="screen" data-open aria-label="Открыть проекты на экране ноутбука"><b aria-hidden="true">❄︎</b></button></figure></main>
@@ -155,9 +166,9 @@ li::marker{font-size:1em}
 <li>Стала просить агентов собрать документы и таблицы.</li>
 <li>Стала осознаннее выбирать скиллы под конкретные задачи.</li>
 </ol></section></dialog><dialog aria-label="Проекты"><nav>Проекты<button onclick="this.closest('dialog').close()">Закрыть ×</button></nav>
-<div class="grid"><aside><img src="mis.png" alt="Эффект печати на портрете"><h3>Design Tools · MISPRINT</h3><p>Эффекты печати и сканирования для фото.</p><a class="pill" href="https://mystredesyeux.github.io/misprint/">Открыть инструмент ↗</a></aside>
-<aside><img src="portfolio.png?v=2" alt="Главная страница портфолио Helen Uvarova"><h3>Портфолио · Helen Uvarova</h3><p>Кейсы бренд-дизайнера на экране ноутбука.</p><a class="pill" href="https://mystredesyeux.github.io/portfolio/">Открыть портфолио ↗</a></aside>
-<aside><div class="bot"><img src="bot.png" alt="Конверт себе"><small>Письмо запечатано ✉️ Пришлю его сюда 1 января 2027 года.</small></div><h3>TG Bot · Капсула времени</h3><p>Бот пришлёт письмо себе в выбранный день.</p><a class="pill" href="https://t.me/tmcapsule_bot">Открыть бота ↗</a></aside></div></dialog>
+<div class="grid"><aside><img src="mis.png" alt="Эффект печати на портрете"><h3>Design Tools · MISPRINT</h3><p>Эффекты печати и сканирования для фото.</p><a class="pill" href="https://mystredesyeux.github.io/misprint/">Открыть инструмент<span class="arrow" aria-hidden="true"> ↗︎</span></a></aside>
+<aside><img src="portfolio.png?v=2" alt="Главная страница портфолио Helen Uvarova"><h3>Портфолио · Helen Uvarova</h3><p>Кейсы бренд-дизайнера на экране ноутбука.</p><a class="pill" href="https://mystredesyeux.github.io/portfolio/">Открыть портфолио<span class="arrow" aria-hidden="true"> ↗︎</span></a></aside>
+<aside><div class="bot"><img src="bot.png" alt="Конверт себе"><small>Письмо запечатано ✉️ Пришлю его сюда 1 января 2027 года.</small></div><h3>TG Bot · Капсула времени</h3><p>Бот пришлёт письмо себе в выбранный день.</p><a class="pill" href="https://t.me/tmcapsule_bot">Открыть бота<span class="arrow" aria-hidden="true"> ↗︎</span></a></aside></div></dialog>
 <script>
 const q=s=>document.querySelector(s),d=q('dialog:not(#ai)')
 
