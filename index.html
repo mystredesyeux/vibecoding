@@ -123,17 +123,14 @@ li::marker{font-size:1em}
 @font-face{font-family:Marck;src:url(marck.ttf);font-display:swap}
 .point{font-family:Marck,cursive;font-style:normal;letter-spacing:0;font-size:clamp(19px,2.3vw,38px)}
 @media(max-width:760px),(max-aspect-ratio:1/1){.point{font-size:min(5.3vw,3svh)}}
-#snow svg:nth-child(n+5){filter:blur(.55px)}
-#snow{mask-size:4px 4px}
-@media(max-width:760px){#snow{mask-size:3px 3px}#snow svg:nth-child(n+5){filter:blur(.25px)}}
-#snow{mask-image:none}
-#snow svg:nth-child(-n+4){mask-image:radial-gradient(circle,black 37%,transparent 48%);mask-size:5px 5px}
-#snow svg:nth-child(n+5){opacity:.28!important}
+#snow svg{mask-image:radial-gradient(circle,#000 46%,transparent 58%);mask-size:clamp(2px,4%,5px) clamp(2px,4%,5px);filter:blur(.15px)}
+#snow svg:nth-child(-n+4){filter:blur(.45px)}
 #fall{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-#fall b{position:absolute;top:-12px;border-radius:50%;background:white;box-shadow:0 1px 3px #77635d38,0 0 3px white;animation:fall linear infinite}
-@keyframes fall{from{transform:translate(0,-10px)}35%{transform:translate(var(--wind),36svh)}70%{transform:translate(calc(var(--wind) * -.35),74svh)}to{transform:translate(var(--wind),calc(110svh + 20px))}}
+#fall b{position:absolute;top:-40px;animation:fall linear infinite}
+#fall svg{display:block;width:100%;filter:drop-shadow(0 1px 1px #573432a8) drop-shadow(0 0 2px #77525260)}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}50%{transform:translate(var(--wind),calc(50% + 50svh)) rotate(68deg)}100%{transform:translateY(calc(100svh + 90px)) rotate(136deg)}}
 body:has(dialog[open]) #fall b{animation-play-state:paused}
-@media(max-width:760px){#snow svg:nth-child(-n+4){mask-size:3px 3px}#fall b:nth-child(n+57){display:none}}
+@media(max-width:760px){#snow svg{mask-size:2px 2px}#snow svg:nth-child(-n+4){mask-size:3px 3px}#fall b:nth-child(n+22){display:none}}
 @media(prefers-reduced-motion:reduce){#fall{display:none}}
 .intro{z-index:1}
 </style>
@@ -156,19 +153,21 @@ body:has(dialog[open]) #fall b{animation-play-state:paused}
 <script>
 const q=s=>document.querySelector(s),d=q('dialog:not(#ai)')
 
-for(let j=0;j<128;j++){
- const flake=document.createElement('b'),size=1.6+Math.random()**2*3.4
- flake.style.cssText='left:'+Math.random()*100+'%;width:'+size+'px;height:'+size+'px;opacity:'+(.56+Math.random()*.44)+';--wind:'+(Math.random()*62-31)+'px;animation-duration:'+(20-size*2+Math.random()*6)+'s;animation-delay:-'+Math.random()*28+'s;filter:blur('+(size>4?.65:.17)+'px)'
- q('#fall').append(flake)
-}
 const about=q('#ai')
 q('.intro a').onclick=e=>{e.preventDefault();about.showModal();about.scrollTop=0}
 const arm='<path d="M0 0V-47 M-12 -26L0 -37L12 -26 M-9 -14L0 -22L9 -14 M-5 -42L0 -47L5 -42"/>'
+const crystal=Array.from({length:6},(_,j)=>'<g transform="rotate('+j*60+')">'+arm+'</g>').join('')
+for(let j=0;j<53;j++){
+ const flake=document.createElement('b'),size=16+(j*7%17),duration=24-size*.31
+ flake.innerHTML='<svg viewBox="-54 -54 108 108" fill="none" stroke="white" stroke-width="7" stroke-linecap="round">'+crystal+'</svg>'
+ flake.style.cssText='left:'+((j*61.803+4)%99)+'%;width:'+size+'px;opacity:'+(.83+j%4*.05)+';--wind:'+(j*37%90-45)+'px;animation-duration:'+duration+'s;animation-delay:-'+((j*.4142+.2)%1)*duration+'s'
+ q('#fall').append(flake)
+}
 const mobile=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)')
 function snow(){
 q('#snow').replaceChildren()
 for(const [x,y,w,a] of (mobile.matches?[[3,74,48,.32],[94,32,31,.25],[86,89,23,.23],[15,46,14,.20],[30,35,6,.56],[25,55,9,.4],[76,59,12,.36],[69,71,5,.54],[14,94,8,.34],[63,29,4,.42],[92,51,5,.5]]:[[5,85,31,.29],[32,58,12,.18],[94,37,21,.27],[76,86,15,.21],[39,30,4,.48],[41,48,2,.6],[36,81,6,.33],[61,58,5,.47],[66,39,2.6,.55],[60,86,2.4,.54],[21,60,3,.37],[79,23,4,.4]])){
-q('#snow').insertAdjacentHTML('beforeend','<svg style="left:'+x+'%;top:'+y+'%;width:'+w+'vw;opacity:'+a+';transform:translate(-50%,-50%) rotate('+x+'deg)" viewBox="-50 -50 100 100" stroke="currentColor" stroke-width="5" fill="none">'+Array.from({length:6},(_,j)=>'<g transform="rotate('+j*60+')">'+arm+'</g>').join('')+'</svg>')
+q('#snow').insertAdjacentHTML('beforeend','<svg style="left:'+x+'%;top:'+y+'%;width:'+w+'vw;opacity:'+Math.min(.79,a*1.5)+';transform:translate(-50%,-50%) rotate('+x+'deg)" viewBox="-50 -50 100 100" stroke="currentColor" stroke-width="5" fill="none">'+crystal+'</svg>')
 }
 }
 snow();mobile.addEventListener('change',snow)
