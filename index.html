@@ -25,7 +25,7 @@ figure{position:absolute;height:96%;margin:0;left:77%;transform:translateX(-50%)
  var(--line) left top,var(--line) right top,var(--line) left bottom,var(--line) right bottom;
  background-repeat:no-repeat;
  background-size:17% var(--t),17% var(--t),17% var(--t),17% var(--t),var(--t) 27%,var(--t) 27%,var(--t) 27%,var(--t) 27%;
- color:var(--r);transition:inset .25s,color .18s
+ color:#ff3948;transition:inset .25s,color .18s
 }
 #screen:is(:hover,:focus-visible,:active)::after{inset:8% 5%;color:white}
 i{position:absolute;color:var(--r);z-index:-2;line-height:1;pointer-events:none}
@@ -152,7 +152,13 @@ li::marker{font-size:1em}
  aside+aside{border-top:1px solid #f5f3ed4d;margin-top:19px;padding-top:23px}
  aside .pill{padding:2px 0 4px}
 }
-aside .pill{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#f5f3ed80}aside .pill:hover{text-decoration-color:currentColor}</style>
+aside .pill{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#f5f3ed80}
+body{--scarlet:#ff535a}
+h1{background-color:#f52c40}
+.intro a{border-bottom-color:#ff3948}
+dialog[aria-label="Проекты"] nav,aside h3{color:var(--scarlet)}
+aside .pill:is(:hover,:focus-visible,:active){text-decoration-color:var(--scarlet);text-decoration-thickness:2px}
+</style>
 <div id="fall" aria-hidden="true"></div><main><div id="snow" aria-hidden="true"></div><h1 aria-label="Helen Uvarova"></h1>
 <div class="intro">Финальный просмотр<br>по вайбкодингу<br><a href="#ai">Как я работала с ИИ</a></div>
 <figure><button class="point" data-open aria-label="Открыть проекты">проекты<svg aria-hidden="true" viewBox="0 0 128 65" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M115 4C119 42 86 53 9 55M31 40Q19 50 7 55L32 63"/></svg></button><button id="screen" data-open aria-label="Открыть проекты на экране ноутбука"><b aria-hidden="true">❄︎</b></button></figure></main>
