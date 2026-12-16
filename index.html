@@ -159,7 +159,10 @@ h1{background-color:var(--scarlet)}
 .intro a:is(:hover,:focus-visible,:active){border-bottom-color:var(--scarlet)}
 dialog[aria-label="Проекты"] nav,aside h3{color:var(--scarlet)}
 aside .pill:is(:hover,:focus-visible,:active){text-decoration-color:var(--scarlet);text-decoration-thickness:2px}
-aside img[src^="mis.png"]{object-fit:contain;background:#101010}</style>
+aside img[src^="mis.png"]{object-fit:contain;background:#101010}aside h3{margin:0}
+aside h3 a{display:inline-flex;align-items:center;min-height:44px;padding:.55em 0 .28em;text-underline-offset:.16em;text-decoration-thickness:1px}
+aside h3 a:is(:hover,:focus-visible,:active){text-decoration-line:underline}
+</style>
 <div id="fall" aria-hidden="true"></div><main><div id="snow" aria-hidden="true"></div><h1 aria-label="Helen Uvarova"></h1>
 <div class="intro">Финальный просмотр<br>по вайбкодингу<br><a href="#ai">Как я работала с ИИ</a></div>
 <figure><button class="point" data-open aria-label="Открыть проекты">проекты<svg aria-hidden="true" viewBox="0 0 128 65" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M115 4C119 42 86 53 9 55M31 40Q19 50 7 55L32 63"/></svg></button><button id="screen" data-open aria-label="Открыть проекты на экране ноутбука"><b aria-hidden="true">❄︎</b></button></figure></main>
@@ -173,9 +176,9 @@ aside img[src^="mis.png"]{object-fit:contain;background:#101010}</style>
 <li>Стала просить агентов собрать документы и таблицы.</li>
 <li>Стала осознаннее выбирать скиллы под конкретные задачи.</li>
 </ol></section></dialog><dialog aria-label="Проекты"><nav>Проекты<button onclick="this.closest('dialog').close()">Закрыть ×</button></nav>
-<div class="grid"><aside><img src="mis.png?v=ru" alt="Эффект печати на портрете"><h3>Design Tools · MISPRINT</h3><p>Эффекты печати и сканирования для фото.</p><a class="pill" href="https://mystredesyeux.github.io/misprint/">Открыть инструмент<span class="arrow" aria-hidden="true"> ↗︎</span></a></aside>
-<aside><img src="portfolio.png?v=2" alt="Главная страница портфолио Helen Uvarova"><h3>Портфолио · Helen Uvarova</h3><p>Кейсы бренд-дизайнера на экране ноутбука.</p><a class="pill" href="https://mystredesyeux.github.io/portfolio/">Открыть портфолио<span class="arrow" aria-hidden="true"> ↗︎</span></a></aside>
-<aside><img src="dear-me.jpg" alt="Конверт Dear Me с красной сургучной печатью"><h3>TG Bot · Капсула времени</h3><p>Бот пришлёт письмо себе в выбранный день.</p><a class="pill" href="https://t.me/tmcapsule_bot">Открыть бота<span class="arrow" aria-hidden="true"> ↗︎</span></a></aside></div></dialog>
+<div class="grid"><aside><img src="mis.png?v=ru" alt="Эффект печати на портрете"><h3><a href="https://mystredesyeux.github.io/misprint/">Design Tools · MISPRINT</a></h3></aside>
+<aside><img src="portfolio.png?v=2" alt="Главная страница портфолио Helen Uvarova"><h3><a href="https://mystredesyeux.github.io/portfolio/">Портфолио · Helen Uvarova</a></h3></aside>
+<aside><img src="dear-me.jpg" alt="Конверт Dear Me с красной сургучной печатью"><h3><a href="https://t.me/tmcapsule_bot">TG Bot · Капсула времени</a></h3></aside></div></dialog>
 <script>
 const q=s=>document.querySelector(s),d=q('dialog:not(#ai)')
 
